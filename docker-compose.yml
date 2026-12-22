@@ -1,0 +1,54 @@
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: vimaru-backend
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATA_DIR: /app/data
+      JWT_SECRET: ${JWT_SECRET}
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./backend/data:/app/data
+    networks:
+      - vimaru-network
+    restart: unless-stopped
+
+  auth-service:
+    build:
+      context: ./auth-service
+      dockerfile: Dockerfile
+    container_name: vimaru-auth-service
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      JWT_SECRET: ${JWT_SECRET}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN}
+    ports:
+      - "5000:5000"
+    networks:
+      - vimaru-network
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: vimaru-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+      - auth-service
+    networks:
+      - vimaru-network
+    restart: unless-stopped
+
+networks:
+  vimaru-network:
+    driver: bridge

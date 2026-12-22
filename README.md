@@ -1,3 +1,4 @@
+Hoàng Anh Tuấn - 102204
 # Website Tin tức Trường Đại học Hàng hải Việt Nam (VIMARU News Portal)
 
 > Đồ án môn học DevOps — Triển khai một ứng dụng web có sẵn, theo kiến trúc **microservice (Frontend / Backend tách rời)**, theo lộ trình DevOps hoàn chỉnh: từ quản lý mã nguồn, containerization, đến triển khai production có tên miền thật.
